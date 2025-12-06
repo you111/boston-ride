@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Boston Flat Rate Ride provides 24/7 fixed-price car service for Logan Airport, Seaport, Cambridge, Back Bay, and Greater Boston with no surge pricing.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://bostonflatride.netlify.app/">
+  <meta property="og:title" content="Boston Flat Rate Ride | Fixed-Price Airport & City Transport">
+  <meta property="og:description" content="Flat-rate airport transfers and city rides across Greater Boston. 24/7 dispatch, flight tracking, and upfront pricing.">
+  <meta property="og:url" content="https://bostonflatride.netlify.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Boston Flat Rate Ride">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&fit=crop&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boston Flat Rate Ride | Fixed-Price Airport & City Transport">
+  <meta name="twitter:description" content="Flat-rate airport transfers and city rides across Greater Boston with no surge pricing.">
+  <meta name="theme-color" content="#0047ab">
+  <meta name="format-detection" content="telephone=no">
+  <title>Boston Flat Rate Ride | Fixed-Price Airport & City Transport</title>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "TaxiService",
+      "name": "Boston Flat Rate Ride",
+      "description": "Flat-rate car service for Logan Airport and Greater Boston with 24/7 dispatch and flight tracking.",
+      "url": "https://bostonflatride.netlify.app/",
+      "telephone": "+1-617-331-1654",
+      "priceRange": "$$",
+      "areaServed": "Greater Boston",
+      "image": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1600&auto=format&fit=crop&q=80",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Boston",
+        "addressRegion": "MA",
+        "addressCountry": "US"
+      },
+      "openingHoursSpecification": [{
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "00:00",
+        "closes": "23:59"
+      }]
+    }
+  </script>
+  <style>
+    :root {
+      --primary: #0047ab;
+      --accent: #00c896;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      line-height: 1.6;
+      color: #111;
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    nav {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    nav .logo {
+      margin: 0;
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    nav a:hover { text-decoration: underline; }
+
+    .hero {
+      background: linear-gradient(rgba(0,71,171,0.9), rgba(0,71,171,0.9)),
+                  url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1400&auto=format&fit=crop&q=80') center/cover;
+      color: white;
+      text-align: center;
+      padding: 120px 20px 140px;
+    }
+    .hero h1 {
+      font-size: 2.4rem;
+      margin: 0 0 12px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      margin: 0 0 25px;
+    }
+    .phone-btn {
+      background: var(--accent);
+      color: white;
+      padding: 16px 32px;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 18px rgba(0, 200, 150, 0.3);
+    }
+
+    .rates {
+      background: #f8f9fa;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    .rates h2 { color: var(--primary); margin-bottom: 10px; }
+    .rates-grid {
+      max-width: 1100px;
+      margin: 30px auto 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+    }
+    .rate-card {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    .rate-card .price { font-size: 2rem; color: var(--primary); font-weight: bold; }
+    .rate-card .dest { color: #666; margin-top: 8px; }
+
+    .services {
+      max-width: 1100px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    .service-card {
+      padding: 30px;
+      border-left: 4px solid var(--accent);
+      background: #f8f9fa;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+    .service-card h3 { margin-top: 0; color: var(--primary); }
+
+    .booking {
+      background: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .booking-container {
+      max-width: 700px;
+      margin: auto;
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    .booking h2 { color: var(--primary); margin-bottom: 10px; }
+    form {
+      display: grid;
+      gap: 16px;
+      text-align: left;
+    }
+    label {
+      font-weight: 600;
+      color: #222;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      font-size: 1rem;
+      background: white;
+    }
+    textarea { resize: vertical; min-height: 100px; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .submit-row {
+      display: flex;
+      justify-content: flex-end;
+    }
+    button[type="submit"] {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 71, 171, 0.25);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    button[type="submit"]:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 71, 171, 0.3);
+    }
+    .note {
+      font-size: 0.95rem;
+      color: #555;
+    }
+
+    footer {
+      background: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      margin-top: 60px;
+      line-height: 1.4;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -999px;
+      top: 0;
+      background: #fff;
+      color: #0047ab;
+      padding: 12px 16px;
+      border-radius: 6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+      z-index: 200;
+    }
+
+    @media(max-width: 600px) {
+      .hero h1 { font-size: 1.8rem; }
+      .phone-btn { font-size: 1.1rem; }
+      nav { flex-direction: column; gap: 10px; }
+    }
+</style>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <nav aria-label="Primary">
+      <div class="logo">Boston Flat Rate Ride</div>
+      <div>
+        <a href="#rates">Rates</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Book</a>
+        <a href="tel:6173311654">Call</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <h1>Boston Flat Rate Airport & City Car Service</h1>
+      <p>Logan Airport • Seaport • Cambridge • Back Bay • Greater Boston</p>
+      <a href="tel:6173311654" class="phone-btn" aria-label="Call Boston Flat Rate Ride at 617-331-1654">📞 <span>(617) 331-1654</span></a>
+    </section>
+
+    <section id="rates" class="rates" aria-labelledby="rates-heading">
+      <h2 id="rates-heading">Popular Flat Rates</h2>
+      <div class="rates-grid">
+        <div class="rate-card">
+          <div class="price">$35</div>
+          <div class="dest">Logan ↔ Back Bay</div>
+        </div>
+        <div class="rate-card">
+          <div class="price">$45</div>
+          <div class="dest">Logan ↔ Cambridge</div>
+        </div>
+        <div class="rate-card">
+          <div class="price">$55</div>
+          <div class="dest">Logan ↔ Newton</div>
+        </div>
+        <div class="rate-card">
+          <div class="price">$28</div>
+          <div class="dest">Seaport ↔ Downtown</div>
+        </div>
+      </div>
+      <p style="margin-top: 30px; color: #666;">All rates include tolls & fees. No surge pricing, ever.</p>
+    </section>
+
+    <section id="services" class="services" aria-labelledby="services-heading">
+      <h2 id="services-heading" style="position:absolute; left:-9999px;">Services</h2>
+      <div class="service-card">
+        <h3>📍 Airport Transfers</h3>
+        <p>On-time pickups at Logan. Flight tracking included. 24/7 dispatch.</p>
+      </div>
+      <div class="service-card">
+        <h3>🏢 Corporate Accounts</h3>
+        <p>Monthly billing, dedicated drivers, executive vehicles available.</p>
+      </div>
+      <div class="service-card">
+        <h3>⚡ Instant Booking</h3>
+        <p>Call, text, or use the form below. Real driver, real service.</p>
+      </div>
+    </section>
+
+    <section id="booking" class="booking" aria-labelledby="booking-heading">
+      <div class="booking-container">
+        <h2 id="booking-heading">Book Your Ride</h2>
+        <p style="color: #666; margin-bottom: 25px;">Dispatcher responds within 5 minutes during business hours.</p>
+        <form name="Ride Booking" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="Ride Booking">
+          <p style="display:none">
+            <label>Don’t fill this out if you’re human: <input name="bot-field" aria-hidden="true"></label>
+          </p>
+          <div class="two-col">
+            <label>
+              Name *
+              <input type="text" name="name" required autocomplete="name">
+            </label>
+            <label>
+              Mobile Number *
+              <input type="tel" name="phone" required placeholder="e.g. (617) 555-1234" autocomplete="tel">
+            </label>
+          </div>
+          <div class="two-col">
+            <label>
+              Email
+              <input type="email" name="email" placeholder="you@example.com" autocomplete="email">
+            </label>
+            <label>
+              Passengers
+              <select name="passengers">
+                <option value="">Select</option>
+                <option>1</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5+</option>
+              </select>
+            </label>
+          </div>
+          <div class="two-col">
+            <label>
+              Pickup Location *
+              <input type="text" name="pickup" required placeholder="Street, airport, hotel, or company" autocomplete="address-line1">
+            </label>
+            <label>
+              Dropoff Location *
+              <input type="text" name="dropoff" required placeholder="Destination address">
+            </label>
+          </div>
+          <div class="two-col">
+            <label>
+              Pickup Date *
+              <input type="date" name="date" required>
+            </label>
+            <label>
+              Pickup Time *
+              <input type="time" name="time" required>
+            </label>
+          </div>
+          <label>
+            Flight Number (if airport)
+            <input type="text" name="flight" placeholder="Example: AA123">
+          </label>
+          <label>
+            Notes / Special Requests
+            <textarea name="notes" placeholder="Gate, child seat, meet & greet, or return trip details"></textarea>
+          </label>
+          <div class="submit-row">
+            <button type="submit">Send Booking</button>
+          </div>
+          <div class="note">Submitting the form sends your details to dispatch; a dispatcher will text or call to confirm and provide your flat rate.</div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Boston Flat Rate Ride</strong></p>
+    <p>📞 (617) 331-1654 | 📧 Abadir982@outlook.com</p>
+    <p>DPU License #123456 | Fully insured</p>
+    <p style="margin-top: 20px;">&copy; 2025 Boston Flat Rate Ride</p>
+  </footer>
+</body>
+</html>
